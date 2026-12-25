@@ -2799,6 +2799,20 @@ async function buildFranceMap() {
   }
   const key = Object.keys(topo.objects)[0];
   features = topojson.feature(topo, topo.objects[key]).features;
+
+  /* Correction des fautes d'orthographe du fichier datamaps fra.topo.json :
+     77 « Seien-et-Marne » → Seine-et-Marne, 54 « Meurhe-et-Moselle » → Meurthe-et-Moselle,
+     68 « Haute-Rhin » → Haut-Rhin. Sans ça, DEPT_CODES ne trouve pas le code
+     (le chip affiche 4 lettres au lieu du numéro) et le découpage infra-départemental
+     échoue pour ces 3 départements. */
+  const DEPT_NAME_FIX = { 'Seien-et-Marne':'Seine-et-Marne', 'Meurhe-et-Moselle':'Meurthe-et-Moselle', 'Haute-Rhin':'Haut-Rhin' };
+  features.forEach(f => {
+    const p = f.properties;
+    const nm = p && (p.name || p.NAME);
+    if (nm && DEPT_NAME_FIX[nm]) {
+      if (p.name !== undefined) p.name = DEPT_NAME_FIX[nm]; else p.NAME = DEPT_NAME_FIX[nm];
+    }
+  });
   const W = 600, H = 430;
   const proj = d3.geoConicConformal().parallels([44,49]).rotate([-3,0]).center([0,46.5]).scale(1370).translate([300,215]);
   geoPath = d3.geoPath().projection(proj);
