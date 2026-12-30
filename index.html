@@ -297,11 +297,15 @@ path.dept-infra-allowed{stroke:#22d3ee!important;stroke-width:2px!important;stro
 #sess-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-12px);background:var(--surf);border:1px solid var(--b2);border-left:2px solid var(--acc);color:var(--t1);font-size:12px;font-family:var(--font-m);padding:9px 16px;border-radius:var(--r);box-shadow:var(--sh-md);z-index:10000;opacity:0;pointer-events:none;transition:all .25s var(--ease)}
 #sess-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-.alert-ticker{position:relative;overflow:hidden;height:34px;border-radius:var(--r);box-shadow:var(--sh-sm);flex-shrink:0}
-.alert-ticker-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;width:max-content;will-change:transform;animation:tickerScroll linear infinite}
-.alert-ticker-seg{display:inline-flex;align-items:center;padding-right:0;white-space:nowrap;font-family:var(--font-m);font-weight:700;font-size:12px;letter-spacing:.06em}
-@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.alert-ticker-track{animation:none}}
+.alert-ticker{position:relative;overflow:hidden;height:52px;border-radius:var(--r);flex-shrink:0;display:flex;align-items:stretch;border:1px solid rgba(0,0,0,.3);box-shadow:var(--sh-md),inset 0 1px 0 rgba(255,255,255,.25)}
+.alert-ticker::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 12px,transparent 12px 24px)}
+.alert-ticker-badge{position:relative;z-index:2;display:flex;align-items:center;gap:9px;padding:0 20px;font-family:var(--font-m);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.24);box-shadow:inset -1px 0 0 rgba(0,0,0,.18);flex-shrink:0}
+.ticker-dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:livePulse 1.4s ease-in-out infinite;flex-shrink:0}
+.alert-ticker-viewport{position:relative;flex:1;overflow:hidden;z-index:2}
+.alert-ticker-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;white-space:nowrap;will-change:transform;animation:tickerScroll linear infinite}
+.alert-ticker-seg{display:inline-flex;align-items:center;padding-right:0;white-space:nowrap;font-family:var(--font-m);font-weight:800;font-size:21px;letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+@keyframes tickerScroll{0%{transform:translateX(var(--bw,400px))}92%{transform:translateX(var(--tw,-800px))}100%{transform:translateX(var(--tw,-800px))}}
+@media (prefers-reduced-motion:reduce){.alert-ticker-track{animation:none;transform:none!important}}
 /* ===== Vigilance infra-départementale ===== */
 #map-col.infra-drawing #map{cursor:crosshair}
 .infra-layer{pointer-events:none}
@@ -309,21 +313,46 @@ path.dept-infra-allowed{stroke:#22d3ee!important;stroke-width:2px!important;stro
 .infra-zone{transition:opacity .12s}
   .mapf-btn{width:34px;height:34px}
 .mapf-btn img{width:22px;height:22px}
-.leg-chips{display:flex;flex-wrap:wrap;gap:8px 12px}
-.leg-chip{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t2)}
-.leg-chip-ico{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(0,0,0,.35);flex-shrink:0}
+.leg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.leg-chip{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;color:var(--t2);background:var(--surf2);border:1px solid var(--b1);border-radius:20px;padding:3px 10px 3px 4px;transition:border-color .15s var(--ease),color .15s var(--ease)}
+.leg-chip:hover{border-color:var(--b2);color:var(--t1)}
+.leg-chip-ico{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 2px rgba(255,255,255,.3),0 0 0 1px rgba(0,0,0,.35);flex-shrink:0}
 /* Selection des départements autorisés pour le tracé */
 #infra-dept-list{display:flex;flex-wrap:wrap;gap:3px;max-height:120px;overflow-y:auto;margin-top:6px;padding:4px;background:var(--bg);border-radius:var(--rs);border:1px solid var(--b1)}
 .infra-dept-chip{font-family:var(--font-m);font-size:9px;padding:3px 6px;border-radius:var(--rs);cursor:pointer;background:transparent;border:1px solid var(--b1);color:var(--t3);transition:all .12s;font-weight:600}
 .infra-dept-chip:hover{background:var(--surf2);color:var(--t2);border-color:var(--b2)}
 .infra-dept-chip.on{background:rgba(34,211,238,.15);color:#22d3ee;border-color:#22d3ee}
+/* ===== Design pass : profondeur, verre, micro-interactions ===== */
+.app-hdr,.card,.leg-card{
+  background:linear-gradient(180deg,rgba(26,31,40,.82),rgba(15,19,26,.86));
+  backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
+}
+.app-hdr{border-color:rgba(255,255,255,.1);box-shadow:0 12px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.card{box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+.leg-card{box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)}
+.dtab.on,.vtab.on{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 4px 16px rgba(232,162,60,.35)}
+.vtab.on{box-shadow:0 0 0 1px rgba(124,58,237,.5),0 4px 16px rgba(124,58,237,.35)}
+.dtab:not(.on):hover,.vtab:not(.on):hover,.lvl-btn:hover,.prob-level-btn:hover{transform:translateY(-1px)}
+.lvl-btn.on,.prob-level-btn.on{background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+#map,#map-next,#map-prob{border-radius:var(--r);box-shadow:0 24px 60px rgba(0,0,0,.6),0 4px 16px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.08)}
+#map-col::after,#map-prob-col::after,#map-next-col::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:var(--r);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.35);background:radial-gradient(120% 100% at 50% 0%,transparent 60%,rgba(0,0,0,.22))}
+.app-title{filter:drop-shadow(0 0 14px rgba(232,162,60,.25))}
+.pop,.auth-panel{background:linear-gradient(180deg,rgba(28,33,43,.92),rgba(16,20,27,.94));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.act-btn{transition:transform .15s var(--ease),box-shadow .15s var(--ease),background .15s var(--ease)}
+.act-btn:hover{transform:translateY(-1px)}
+.act-btn:active{transform:translateY(0) scale(.98)}
+.gauge-card,.g-wrap{transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.site-ftr{opacity:.85}
 </style>
 </head>
 <body>
 <div class="page">
 
   <div id="alert-ticker" class="alert-ticker" style="display:none">
-    <div class="alert-ticker-track" id="alert-ticker-track"></div>
+    <span class="alert-ticker-badge"><i class="ticker-dot"></i>Vigilance</span>
+    <div class="alert-ticker-viewport"><div class="alert-ticker-track" id="alert-ticker-track"></div></div>
   </div>
 
   <div class="app-hdr">
@@ -1228,12 +1257,20 @@ function updateAlertTicker() {
   if (!phenoms.length) { wrap.style.display = 'none'; return; }
   const maxLevel = Object.keys(LEVEL_RANK).find(k => LEVEL_RANK[k] === maxRank);
   const lvlLabel = LEVELS[maxLevel].label.toUpperCase();
-  const text = phenoms.map(p => `${lvlLabel} — ${(PHENOM_LABEL_FR[p] || p).toUpperCase()}`).join('     •     ') + '     •     ';
-  track.innerHTML = `<span class="alert-ticker-seg">${text}</span><span class="alert-ticker-seg">${text}</span>`;
+  const text = phenoms.map(p => `${lvlLabel} — ${(PHENOM_LABEL_FR[p] || p).toUpperCase()}`).join('&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;') + '&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;';
+  track.innerHTML = `<span class="alert-ticker-seg">${text}</span>`;
   wrap.style.background = LEVELS[maxLevel].color;
   wrap.style.color = TICKER_DARK_TEXT.has(maxLevel) ? '#181008' : '#fff';
-  track.style.animationDuration = Math.max(12, text.length * 0.17) + 's';
-  wrap.style.display = 'block';
+  /* Défilement complet : entre par la droite, sort entièrement à gauche, puis pause */
+  const vp = track.parentElement;
+  requestAnimationFrame(() => {
+    const tw = track.scrollWidth + 30;
+    const bw = vp.clientWidth;
+    track.style.setProperty('--tw', -tw + 'px');
+    track.style.setProperty('--bw', bw + 'px');
+    track.style.animationDuration = Math.max(8, (bw + tw) / 80) + 's';
+  });
+  wrap.style.display = 'flex';
 }
 
 let multiSelectMode = false, selectedDepts = new Set(), mapPictoFilter = null;
@@ -1287,25 +1324,26 @@ function buildSvgLegend(el, { title, subtitle, pictoKey, emoji, accentColor, ban
   let gaugeHtml = '';
   if (!hideBands && bands && bands.length) {
     gaugeHtml = `
-      <div style="padding:2px 15px 14px">
-        <div style="display:flex;width:100%;height:9px;border-radius:20px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.4);background:rgba(255,255,255,.04)">
-          ${bands.map((b,i)=>`<div style="flex:1;background:${b.color};${i>0?'border-left:1.5px solid rgba(0,0,0,.35)':''}"></div>`).join('')}
+      <div style="padding:4px 15px 15px">
+        <div style="display:flex;width:100%;height:13px;border-radius:20px;overflow:hidden;box-shadow:inset 0 1px 4px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.06);background:rgba(255,255,255,.04)">
+          ${bands.map((b,i)=>`<div style="flex:1;background:${b.color};${i>0?'border-left:1.5px solid rgba(0,0,0,.4)':''};position:relative"><div style="position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent)"></div></div>`).join('')}
         </div>
-        <div style="display:flex;width:100%;margin-top:9px;gap:2px">
+        <div style="display:flex;width:100%;margin-top:10px;gap:2px">
           ${bands.map((b)=>`
-            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0">
-              <span style="width:7px;height:7px;border-radius:50%;background:${b.color};box-shadow:0 0 8px ${b.color}99,0 0 0 2px ${b.color}25"></span>
-              <span style="font-size:9.5px;font-weight:600;color:rgba(255,255,255,.75);text-align:center;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${escHtml(b.label)}</span>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0">
+              <span style="width:8px;height:8px;border-radius:50%;background:${b.color};box-shadow:0 0 9px ${b.color}aa,0 0 0 2px ${b.color}25"></span>
+              <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.82);text-align:center;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${escHtml(b.label)}</span>
             </div>`).join('')}
         </div>
       </div>`;
   }
   el.innerHTML = `
-    <div style="display:flex;align-items:center;gap:10px;padding:13px 15px 11px">
-      <div style="width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,${accentColor}45,${accentColor}0a 70%);border:1px solid ${accentColor}45;display:flex;align-items:center;justify-content:center;flex-shrink:0">${iconHtml}</div>
+    <div style="position:relative;display:flex;align-items:center;gap:11px;padding:14px 15px 12px;overflow:hidden;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(135deg,${accentColor}14,transparent 55%)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,${accentColor},transparent 70%)"></div>
+      <div style="width:36px;height:36px;border-radius:11px;background:radial-gradient(circle at 35% 30%,${accentColor}4d,${accentColor}0d 72%);border:1px solid ${accentColor}4d;box-shadow:0 0 14px ${accentColor}2b;display:flex;align-items:center;justify-content:center;flex-shrink:0">${iconHtml}</div>
       <div style="min-width:0">
-        <p style="font-size:12px;font-weight:800;color:#fff;margin:0;letter-spacing:.01em">${escHtml(title)}</p>
-        ${subtitle?`<p style="font-size:9.5px;color:${accentColor};margin:1px 0 0;font-weight:600;letter-spacing:.02em">${escHtml(subtitle)}</p>`:''}
+        <p style="font-family:var(--font-d);font-size:13px;font-weight:700;color:#fff;margin:0;letter-spacing:.04em;text-transform:uppercase">${escHtml(title)}</p>
+        ${subtitle?`<p style="font-family:var(--font-m);font-size:9px;color:${accentColor};margin:2px 0 0;font-weight:600;letter-spacing:.09em;text-transform:uppercase">${escHtml(subtitle)}</p>`:''}
       </div>
     </div>
     ${gaugeHtml}
@@ -2223,6 +2261,59 @@ function displayItem(dd) {
   return null;
 }
 
+/* ===== Vigilance bicolore proportionnelle à la superficie =====
+   Si un département porte un niveau de base ET une zone infra d'un niveau
+   adjacent (jaune+orange ou orange+rouge), il est rempli avec un dégradé
+   bicolore dont la frontière suit la part de superficie de chaque niveau.
+   (Mesurée via les points de test répartis sur le département.)
+   Vert impliqué → pas de bicolore, comportement inchangé. */
+const BICOLOR_PAIRS = { 'jaune|orange':'jaune-orange', 'orange|rouge':'orange-rouge' };
+function bicolorForDept(n, data, isTtMode) {
+  if (!isTtMode || liveMode) return null;
+  const baseIt = displayItem(data[n]);
+  const infraItems = infraItemsForDept(n);
+  let lo = null, hi = null, pictoRef = null;
+  if (infraItems.length && baseIt && baseIt.level !== infraItems[0].level) {
+    lo = baseIt.level; hi = infraItems[0].level; pictoRef = baseIt.picto || null;
+    if ((infraItems[0].picto || null) !== pictoRef) return null;
+  } else if (infraItems.length >= 2 && infraItems[0].level !== infraItems[1].level) {
+    lo = infraItems[1].level; hi = infraItems[0].level; pictoRef = infraItems[0].picto || null;
+  } else return null;
+  if (!BICOLOR_PAIRS[lo + '|' + hi]) return null;
+  const feat = features.find(f => (f.properties.name || f.properties.NAME) === n);
+  if (!feat) return null;
+  const points = deptTestPoints(feat);
+  if (!points.length) return null;
+  const zonesHi = (infraZones[activeDay] || []).filter(z =>
+    z.level === hi && z.pts && z.pts.length >= 3 &&
+    (z.picto || null) === pictoRef &&
+    (!z.allowedDepts || !z.allowedDepts.length || z.allowedDepts.includes(n)));
+  if (!zonesHi.length) return null;
+  let hits = 0;
+  for (const p of points) {
+    for (const z of zonesHi) { if (d3.polygonContains(z.pts, p)) { hits++; break; } }
+  }
+  const frac = Math.min(.85, Math.max(.15, hits / points.length));
+  return { lo, hi, frac };
+}
+function bicolorUrl(n, bc) {
+  const code = DEPT_CODES[n] || n.replace(/[^A-Za-z0-9]/g, '');
+  const id = 'bcg-' + code;
+  const svg = d3.select(layerSel.node().ownerSVGElement);
+  const defs = svg.selectAll('defs').data([0]).join('defs');
+  const stopsArr = [
+    { o: '0%',            c: LEVELS[bc.lo].color },
+    { o: (bc.frac*100)+'%', c: LEVELS[bc.lo].color },
+    { o: (bc.frac*100)+'%', c: LEVELS[bc.hi].color },
+    { o: '100%',          c: LEVELS[bc.hi].color }
+  ];
+  const g = defs.selectAll('#' + id).data([1]).join('linearGradient')
+    .attr('id', id).attr('x1','0%').attr('y1','0%').attr('x2','100%').attr('y2','0%');
+  g.selectAll('stop').data(stopsArr).join('stop')
+    .attr('offset', d => d.o).attr('stop-color', d => d.c);
+  return 'url(#' + id + ')';
+}
+
 /* ══════════════════════════════════════════════════════════
    REDRAW MAP — 1 seul picto infra par département (le niveau max)
    ══════════════════════════════════════════════════════════ */
@@ -2235,6 +2326,8 @@ function redrawMap() {
     .attr('fill', d => {
       const n = d.properties && (d.properties.name || d.properties.NAME || '');
       if (isTtMode) {
+        const bc = bicolorForDept(n, data, true);
+        if (bc) return bicolorUrl(n, bc);
         const infraItems = infraItemsForDept(n);
         if (infraItems.length) return LEVELS[infraItems[0].level].color;
       }
@@ -2296,9 +2389,12 @@ function redrawMap() {
       const cx = (b[0][0] + b[1][0]) / 2;
       const cy = (b[0][1] + b[1][1]) / 2;
       const sz = Math.max(10, Math.min((Math.min(b[1][0]-b[0][0], b[1][1]-b[0][1])) * 0.26, 15));
-      const bgColor = it.probable
+      const _bc = isTtMode ? bicolorForDept(name, data, true) : null;
+      const bgColor = _bc
+        ? LEVELS[BICOLOR_PAIRS[_bc.lo + '|' + _bc.hi]].color
+        : (it.probable
         ? hexBlend(LEVELS[it.level].color, '#1e2535', 0.18)
-        : LEVELS[it.level].color;
+        : LEVELS[it.level].color);
       const g = placeIcoImg(layerSel, it.picto, cx, cy, sz, bgColor)
         .attr('class', 'dept-picto-g');
       g.style('cursor', 'pointer')
@@ -3034,4 +3130,4 @@ console.log("Données API chargées :", apiData);
 chargerVigilanceMeteoFrance();
 </script>
 </body>
-</html>
+</html>a
